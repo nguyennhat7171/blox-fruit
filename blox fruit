@@ -1,0 +1,80 @@
+-- =============================================
+-- BLOX FRUITS CUSTOM GUI AUTO FARM - By Grok
+-- Menu đẹp + Nhiều chế độ Auto Farm
+-- =============================================
+
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "Blox Fruits Custom GUI - By Grok",
+    SubTitle = "Auto Farm & More",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.RightControl
+})
+
+local Tabs = {
+    Main = Window:AddTab({ Title = "Auto Farm", Icon = "home" }),
+    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
+}
+
+local autoFarmEnabled = false
+local selectedMethod = "Level Farm"
+
+-- ==================== MAIN TAB ====================
+local FarmSection = Tabs.Main:AddSection("Auto Farm Controls")
+
+FarmSection:AddToggle("AutoFarmToggle", {
+    Title = "Bật Auto Farm",
+    Default = false,
+    Callback = function(Value)
+        autoFarmEnabled = Value
+        print("Auto Farm:", Value and "✅ BẬT" or "❌ TẮT")
+    end
+})
+
+FarmSection:AddDropdown("FarmMethod", {
+    Title = "Chế độ Farm",
+    Values = {"Level Farm", "Boss Farm", "Fruit Farm", "Sea Event"},
+    Multi = false,
+    Default = "Level Farm",
+    Callback = function(Value)
+        selectedMethod = Value
+        print("Chế độ:", Value)
+    end
+})
+
+FarmSection:AddSlider("FarmDistance", {
+    Title = "Khoảng cách Farm",
+    Min = 20,
+    Max = 100,
+    Default = 50,
+    Rounding = 0,
+    Callback = function(Value)
+        _G.FarmDistance = Value
+    end
+})
+
+FarmSection:AddButton({
+    Title = "Auto Quest (Tự động nhận nhiệm vụ)",
+    Callback = function()
+        print("Auto Quest đang được kích hoạt...")
+        -- Thêm logic auto quest sau nếu cần
+    end
+})
+
+-- ==================== SETTINGS TAB ====================
+local SettingsSection = Tabs.Settings:AddSection("Tùy chỉnh")
+
+SettingsSection:AddToggle("AutoSkill", {
+    Title = "Auto Dùng Skill",
+    Default = true,
+    Callback = function(v) _G.AutoSkill = v end
+})
+
+SettingsSection:AddToggle("AutoEquip", {
+    Title = "Auto Equip Weapon",
+    Default = true,
